@@ -1,0 +1,12 @@
+{
+    // CMake Tools 配置
+    // 使用 Ninja 生成器
+    "cmake.generator": "Ninja",
+    // 使用 ${workspaceFolder}/build/${buildType} 使 CMake Tools 与 tasks.json 的路径一致
+    "cmake.buildDirectory": "${workspaceFolder}/build/${buildType}",
+    "cmake.configureOnOpen": true,
+    "cmake.defaultTarget": "my_rb_tree",
+
+    // 让 CMake Tools 为 C/C++ 扩展提供 IntelliSense 配置
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
+}

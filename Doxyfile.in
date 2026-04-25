@@ -1,0 +1,36 @@
+# ── 项目信息 ──────────────────────────────────────────
+PROJECT_NAME           = "MyRBTree"
+PROJECT_NUMBER         = 0.1
+PROJECT_BRIEF          = "A C++17 Red-Black Tree implementation"
+
+# ── 输入 ─────────────────────────────────────────────
+INPUT                  = @CMAKE_CURRENT_SOURCE_DIR@/README.md \
+                         @CMAKE_CURRENT_SOURCE_DIR@/include \
+                         @CMAKE_CURRENT_SOURCE_DIR@/src
+INPUT_ENCODING         = UTF-8
+FILE_PATTERNS          = *.hpp *.cpp *.tpp
+RECURSIVE              = YES
+
+# ── 输出 ─────────────────────────────────────────────
+OUTPUT_DIRECTORY       = @CMAKE_SOURCE_DIR@/build/docs
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+
+# ── 提取选项 ─────────────────────────────────────────
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+
+# ── 源码浏览 ─────────────────────────────────────────
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+
+# ── 其他 ─────────────────────────────────────────────
+TAB_SIZE               = 4
+ALIASES               += brief="\brief"
+USE_MDFILE_AS_MAINPAGE = @CMAKE_CURRENT_SOURCE_DIR@/README.md
+HAVE_DOT               = @DOXYGEN_DOT_FOUND@
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES

@@ -1,0 +1,250 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "cmake configure debug",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-G",
+                "Ninja",
+                "-B${workspaceFolder}/build/debug",
+                "-DCMAKE_BUILD_TYPE=Debug",
+                "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+                "."
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "CMake configure (Debug, Ninja, -O0 -g)"
+        },
+        {
+            "label": "cmake configure release",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-G",
+                "Ninja",
+                "-B${workspaceFolder}/build/release",
+                "-DCMAKE_BUILD_TYPE=Release",
+                "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+                "."
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": [],
+            "detail": "CMake configure (Release, Ninja, -O2 -DNDEBUG)"
+        },
+        {
+            "label": "cmake build debug",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "${workspaceFolder}/build/debug"
+            ],
+            "dependsOn": [
+                "cmake configure debug"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": ["$gcc"],
+            "detail": "CMake build (Debug, Ninja)"
+        },
+        {
+            "label": "cmake build release",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "${workspaceFolder}/build/release"
+            ],
+            "dependsOn": [
+                "cmake configure release"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "problemMatcher": ["$gcc"],
+            "detail": "CMake build (Release, Ninja)"
+        },
+        {
+            "label": "build doxygen docs",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "${workspaceFolder}/build/debug",
+                "--target",
+                "doc"
+            ],
+            "dependsOn": [
+                "cmake configure debug"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": false
+            },
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Generate Doxygen documentation → build/docs/html/index.html"
+        },
+        {
+            "label": "clang-tidy",
+            "type": "shell",
+            "command": "clang-tidy",
+            "args": [
+                "-p",
+                "${workspaceFolder}/build/debug",
+                "${workspaceFolder}/include/*.hpp",
+                "${workspaceFolder}/include/*.tpp",
+                "${workspaceFolder}/src/*.cpp",
+                "${workspaceFolder}/tests/*.cpp",
+                "${workspaceFolder}/benchmarks/*.cpp"
+            ],
+            "dependsOn": [
+                "cmake configure debug"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": [],
+            "detail": "Run clang-tidy on all project sources"
+        },
+        {
+            "label": "clang-format (check)",
+            "type": "shell",
+            "command": "clang-format",
+            "args": [
+                "--dry-run",
+                "--Werror",
+                "-style=file",
+                "${workspaceFolder}/include/*.hpp",
+                "${workspaceFolder}/include/*.tpp",
+                "${workspaceFolder}/src/*.cpp",
+                "${workspaceFolder}/tests/*.cpp",
+                "${workspaceFolder}/benchmarks/*.cpp"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": [],
+            "detail": "Check formatting without modifying files (CI-friendly)"
+        },
+        {
+            "label": "clang-format (fix)",
+            "type": "shell",
+            "command": "clang-format",
+            "args": [
+                "-i",
+                "-style=file",
+                "${workspaceFolder}/include/*.hpp",
+                "${workspaceFolder}/include/*.tpp",
+                "${workspaceFolder}/src/*.cpp",
+                "${workspaceFolder}/tests/*.cpp",
+                "${workspaceFolder}/benchmarks/*.cpp"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": [],
+            "detail": "Format all project sources in-place"
+        },
+        {
+            "label": "run benchmarks",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "${workspaceFolder}/build/release",
+                "--target",
+                "rb_tree_benchmarks"
+            ],
+            "dependsOn": [
+                "cmake configure release"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "group": "build",
+            "problemMatcher": ["$gcc"],
+            "detail": "Build and prepare Google Benchmark binaries (release)"
+        }
+    ]
+}
